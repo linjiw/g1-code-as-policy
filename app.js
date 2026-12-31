@@ -6,132 +6,103 @@ const subtitles = URL.createObjectURL(new Blob([DEMOS.captions], { type: "text/v
 const say = (cn, en) => (english ? en : cn);
 const icon = (key) => '<svg aria-hidden="true"><use href="#' + key + '"/></svg>';
 const names = {
-  tour: ["三站连续导航", "Three destinations"],
-  chain: ["穿越长通道", "The long corridor"],
-  gem: ["灾后通道", "Disaster response"],
-  maze: ["随机双室", "Unseen layout"],
-  office: ["办公隔间", "Office partitions"],
+  tour: ["连续三站", "Three stops"],
+  chain: ["穿越长廊", "Corridor"],
+  gem: ["穿越障碍区", "Obstacles"],
+  sprint: ["直线加速", "Sprint"],
+  bend: ["高速转弯", "Tight turn"],
+  rocks: ["走过碎石", "Rubble"],
+  jump: ["连续跨槛", "Two hurdles"],
+  duck: ["俯身过梁", "Low beam"],
+  wbp: ["跨槛后俯身", "Jump and duck"],
+  maze: ["穿过两间房", "Two rooms"],
+  office: ["绕过隔板", "Office partitions"],
   slalom: ["连续绕桩", "Slalom"],
-  rocks: ["碎石落脚", "Rubble field"],
-  duck: ["低姿过梁", "Under the beam"],
-  jump: ["连续跨槛", "Double threshold"],
-  wbp: ["跨槛与低姿", "Jump and duck"],
-  sprint: ["直线加速", "Peak speed"],
-  bend: ["高速急弯", "The tight turn"],
 };
-const library = [
-  "sprint",
-  "bend",
-  "rocks",
-  "jump",
-  "duck",
-  "wbp",
-  "tour",
-  "chain",
-  "gem",
-  "maze",
-  "office",
-  "slalom",
-];
 const stories = {
   tour: {
-    narrative: [
-      "从右侧房间出发，穿门折返，再穿过低梁。三段路径共用一次启动，全程没有重置。",
-      "Cross the doorway, double back and duck under a beam. All three legs share one start, without a reset.",
-    ],
+    narrative: ["穿门、折返，再俯身穿过低梁。", "Through a doorway, back around and under a low beam."],
     times: [0, 9.56, 31.2],
     labels: [
-      ["前往第一站", "Approach the first goal"],
-      ["穿过窄门", "Thread the doorway"],
-      ["折返与低梁", "Return under the beam"],
+      ["前往第一站", "First stop"],
+      ["穿过窄门", "Narrow doorway"],
+      ["折返过梁", "Return under the beam"],
     ],
     mod: 4,
   },
   chain: {
-    narrative: [
-      "一路穿过多道低梁和狭窄通道。机器人随净空调整高度，在出口恢复直立。",
-      "Follow a sequence of low beams and tight passages. G1 lowers its body and rises as the available headroom changes.",
-    ],
+    narrative: ["G1 随着梁的高度调整姿势。", "G1 adjusts its height to fit under each beam."],
     times: [0, 10.6, 24],
     labels: [
-      ["起步", "Set off"],
-      ["低姿前进", "Stay low"],
+      ["起步", "Start"],
+      ["俯身前进", "Duck under the beams"],
       ["走向出口", "Approach the exit"],
     ],
     mod: 2,
   },
   gem: {
-    narrative: [
-      "在散落的障碍之间寻找通路。观察 G1 在跨越前压低重心，落地后重新选择行进方向。",
-      "Find a passage through scattered obstacles. Look for the dip before takeoff and a change of heading after landing.",
-    ],
+    narrative: ["跨过障碍后，G1 转向绕开前方的碎块。", "After landing, G1 turns to avoid the debris ahead."],
     times: [0, 8.1, 17],
     labels: [
-      ["进入现场", "Enter the scene"],
-      ["起跳与落地", "Takeoff and landing"],
-      ["继续绕障", "Steer around debris"],
+      ["进入通道", "Enter the passage"],
+      ["起跳与落地", "Jump and land"],
+      ["绕开障碍", "Go around the debris"],
     ],
     mod: 3,
   },
 };
+const library = Object.keys(names).filter((key) => !stories[key]);
 const modules = [
+  ["转弯", "Turn", "bend", 0, "弯越急，速度越慢。", "G1 slows down for tighter turns."],
   [
-    "急弯",
-    "Turning",
-    "bend",
-    0,
-    "弯道越急，允许的速度越低。示例用侧向加速度预算换算限速。",
-    "Tighter bends call for less speed. This example converts a lateral acceleration budget to a speed limit.",
-  ],
-  [
-    "碎石",
-    "Footholds",
+    "落脚",
+    "Step",
     "rocks",
     8.2,
-    "给脚底留出安全余量，剔除距离边缘太近的候选点。",
-    "Check the whole footprint. Discard candidates too close to the supporting edge.",
+    "落脚时，脚掌要与石块边缘保持距离。",
+    "Keep the whole foot away from the edge.",
   ],
   [
-    "低梁",
-    "Clearance",
+    "俯身",
+    "Duck",
     "duck",
     6.3,
-    "根据梁底高度选姿态。如果最低姿态依然太高，示例会报告无法通行。",
-    "Choose a posture under a beam. Reject a gap if even the lowest posture cannot fit.",
+    "横梁越低，G1 蹲得越低。",
+    "The height of the beam determines how low to duck.",
   ],
   [
     "跨槛",
-    "Flight",
+    "Jump",
     "jump",
     5.9,
-    "在障碍的两个边缘检查简化抛物线的高度，估计能否越过。",
-    "Check a simplified parabolic arc at both edges of an obstacle.",
+    "起跳前，检查脚能否越过门槛的前后边缘。",
+    "Check that the jump clears both edges of the hurdle.",
   ],
   [
-    "连续导航",
-    "Waypoints",
+    "到站",
+    "Stop",
     "tour",
     7.5,
-    "只检查下一个目标。按顺序到齐所有途经点，才算完成路线。",
-    "Advance only when the next destination is reached. Each waypoint must be visited in order.",
+    "到达当前目标后，再前往下一站。",
+    "Reach each stop before moving to the next.",
   ],
   [
-    "感知",
-    "Perception",
+    "测距",
+    "Scan",
     "slalom",
     6,
-    "在对齐的传感器方向中，保留最近的有效距离。测量缺失时返回空值。",
-    "Take the nearest valid range in each aligned direction. Missing measurements return an empty value.",
+    "相机和雷达朝同一方向测距时，取较近的读数。",
+    "Use the closer of the camera and laser readings in each direction.",
   ],
 ];
 let current = "tour",
-  group = 0,
   active = 0,
-  split = "all",
   playing = "";
 const title = (key) => say(...names[key]);
 const stamp = (s) =>
   String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+const duration = (key) => stamp(Math.round(DEMOS.clips[key].seconds));
+const distance = (key) => DEMOS.clips[key].metres.toFixed(1) + " m";
 const staticText = $$("[data-en]").map((el) => [el, el.textContent, el.dataset.en]);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const hero = $("#hero"),
@@ -182,18 +153,17 @@ function openFilm(id) {
   const trailer = id === "trailer";
   const key = trailer ? "code-as-policy" : id;
   $("#playerTitle").textContent = trailer ? "Code as Policy" : title(id);
-  $("#filmMeta").textContent = trailer
-    ? "01:00   /   G1 Navigation"
-    : DEMOS.clips[id][0] + "   /   " + DEMOS.clips[id][1].toFixed(2) + " s";
+  $("#filmMeta").textContent = trailer ? "01:00" : duration(id) + "  ·  " + distance(id);
   film.replaceChildren();
-  film.poster = "media/" + (trailer ? "cover" : key) + ".webp";
-  film.src = "media/" + key + ".mp4";
+  film.poster = trailer ? "media/cover.webp?rev=2" : "media/" + key + ".webp";
+  film.src = "media/" + key + ".mp4" + (trailer ? "?rev=2" : "");
   if (trailer) {
     const track = document.createElement("track");
     Object.assign(track, { kind: "subtitles", label: "中文", srclang: "zh", src: subtitles });
     film.append(track);
   }
   $("#saveFilm").href = film.src;
+  $("#saveFilm").download = (trailer ? key : names[id][1].toLowerCase().replaceAll(" ", "-")) + ".mp4";
   $("#nextFilm").hidden = trailer;
   if (!player.open) player.showModal();
   document.documentElement.classList.add("locked");
@@ -216,9 +186,11 @@ player.onclose = () => {
 $("#longPlay").onclick = () => play(long);
 long.onplay = () => {
   snippet.pause();
+  long.controls = true;
   $("#longPlay").hidden = true;
 };
 long.onended = () => {
+  long.controls = false;
   $("#longPlay").hidden = false;
 };
 function progress() {
@@ -229,19 +201,21 @@ long.ontimeupdate = progress;
 function selectLong(key) {
   const story = stories[key];
   if (key !== current) {
+    long.controls = false;
     $("#longPlay").hidden = false;
     linkVideo(long, key);
   }
   current = key;
-  const [suite, duration, dist] = DEMOS.clips[key];
-  $("#vidInfo").textContent = duration.toFixed(2) + " s    /    " + dist.toFixed(2) + " m";
+  $("#vidInfo").textContent = duration(key) + "  ·  " + distance(key);
   $("#vidTitle").textContent = title(key);
   $("#vidStory").textContent = say(...story.narrative);
   $("#longPlay").ariaLabel = say("播放", "Play ") + title(key);
   long.ariaLabel = title(key);
   $("#vidDownload").href = "media/" + key + ".mp4";
+  $("#vidDownload").download = names[key][1].toLowerCase().replaceAll(" ", "-") + ".mp4";
   $("#vidCode").onclick = () => {
-    selectModule(story.mod, false);
+    long.pause();
+    selectModule(story.mod);
     $("#policy").scrollIntoView();
   };
   $("#chapters").replaceChildren(
@@ -256,43 +230,47 @@ function selectLong(key) {
   );
   $("#switch").replaceChildren(
     ...Object.keys(stories).map((name) => {
-      const b = button("", () => selectLong(name), current === name);
+      const b = button(
+        "",
+        () => {
+          selectLong(name);
+          if (long.getBoundingClientRect().top < 0) long.scrollIntoView({ block: "center" });
+        },
+        current === name,
+      );
       b.innerHTML =
         '<img loading="lazy" alt="" src="media/' +
         name +
         '.webp"><span>' +
         title(name) +
         "<small>" +
-        DEMOS.clips[name][0] +
+        duration(name) +
         "</small></span>";
       return b;
     }),
   );
   progress();
 }
+const cards = $("#cards");
+function updateGallery() {
+  $("#prevClips").disabled = cards.scrollLeft < 1;
+  $("#nextClips").disabled = cards.scrollLeft + cards.clientWidth >= cards.scrollWidth - 1;
+}
+function slide(direction) {
+  const step = cards.children[1].offsetLeft - cards.children[0].offsetLeft;
+  const gap = step - cards.firstElementChild.offsetWidth;
+  const count = Math.max(1, Math.floor((cards.clientWidth + gap + 2) / step));
+  cards.scrollBy({ left: direction * count * step, behavior: reduced.matches ? "instant" : "smooth" });
+}
+$("#prevClips").onclick = () => slide(-1);
+$("#nextClips").onclick = () => slide(1);
+cards.addEventListener("scroll", updateGallery);
+new ResizeObserver(updateGallery).observe(cards);
 function gallery() {
-  const groups = [library, library.slice(0, 2), library.slice(2, 6), library.slice(6)];
-  const choices = [
-    ["全部", "All"],
-    ["速度", "Speed"],
-    ["跨障", "Terrain"],
-    ["房间", "Rooms"],
-  ];
-  $("#filters").replaceChildren(
-    ...choices.map((opt, i) =>
-      button(
-        say(...opt),
-        () => {
-          group = i;
-          gallery();
-        },
-        group === i,
-      ),
-    ),
-  );
-  $("#cards").replaceChildren(
-    ...groups[group].map((name) => {
-      const [suite, dur] = DEMOS.clips[name];
+  $("#prevClips").ariaLabel = say("上一组演示", "Previous videos");
+  $("#nextClips").ariaLabel = say("下一组演示", "More videos");
+  cards.replaceChildren(
+    ...library.map((name) => {
       const b = button("", () => openFilm(name));
       b.innerHTML =
         '<div class="still"><img loading="lazy" src="media/' +
@@ -300,44 +278,39 @@ function gallery() {
         '.webp" alt=""><i>' +
         icon("play") +
         "</i><time>" +
-        dur.toFixed(2) +
-        " s</time></div><strong>" +
+        duration(name) +
+        "</time></div><strong>" +
         title(name) +
-        "</strong><small>" +
-        suite +
-        "</small>";
+        "</strong>";
       return b;
     }),
   );
+  updateGallery();
 }
 function highlight(source) {
   const code = $("#code");
   code.replaceChildren();
   const pattern =
-    /(""".*?"""|"[^"]*"|#.*$|\b(?:def|from|import|return|if|else|for|in|not|or|and|raise|None|True)\b|\b\d+(?:\.\d+)?\b)/gm;
+    /(\b(?:def|from|import|return|if|else|for|in|not|or|and|break|None|True|False)\b|\b\d+(?:\.\d+)?\b)/gm;
   source.split(pattern).forEach((word, i) => {
     if (i % 2 === 0) code.append(document.createTextNode(word));
     else {
       const el = document.createElement("span");
       el.textContent = word;
-      el.className = /^["#]/.test(word) ? "comment" : /^\d/.test(word) ? "digit" : "keyword";
+      el.className = /^\d/.test(word) ? "digit" : "keyword";
       code.append(el);
     }
   });
 }
 function selectModule(i, auto = true) {
   active = i;
-  const [cn, en, key, offset, description, translation] = modules[i];
+  const [, , key, offset, description, translation] = modules[i];
   $("#moduleNav").replaceChildren(
     ...modules.map(([a, b], k) => button(say(a, b), () => selectModule(k), i === k)),
   );
   const moduleFiles = ["run", "stones", "finish", "landing", "tour", "rangefinder"];
   $("#sourceFile").href =
     "https://github.com/linjiw/g1-code-as-policy/blob/main/g1nav/navigation/" + moduleFiles[i] + ".py";
-  $("#moduleInfo").textContent = say(
-    cn + "相关模块 · " + DEMOS.lines[i] + " 行",
-    en + " module · " + DEMOS.lines[i] + " lines",
-  );
   $("#explain").textContent = say(description, translation);
   highlight(DEMOS.examples[i]);
   if (snippet.dataset.key !== key) {
@@ -393,70 +366,6 @@ async function copyText(target, code) {
 }
 $("#copy").onclick = () => copyText($("#copy"), DEMOS.examples[active]);
 $("#copyRun").onclick = () => copyText($("#copyRun"), $("#launch").textContent);
-function results() {
-  $("#splits").replaceChildren(
-    ...["all", "test", "dev"].map((k) =>
-      button(
-        k === "all" ? say("主测", "Main") : k,
-        () => {
-          split = k;
-          results();
-        },
-        split === k,
-      ),
-    ),
-  );
-  const list = Object.entries(DEMOS.stats)
-    .sort(([a], [b]) => a.localeCompare(b, "en"))
-    .map(([name, values]) => [name, ...values[split]]);
-  const pass = ([, n, ok]) => ok * 100 >= n * 99;
-  const count = list.filter(pass).length;
-  const trials = list.reduce((n, r) => n + r[1], 0);
-  $("#total").textContent = say(
-    count + " / " + list.length + " 组达标　·　" + trials + " 条任务",
-    count + " / " + list.length + " suites at target   ·   " + trials + " trials",
-  );
-  const rows = list.filter((r) => !$("#onlyMiss").checked || !pass(r));
-  const html = [];
-  const half = Math.ceil(rows.length / 2);
-  for (const table of [rows.slice(0, half), rows.slice(half)]) {
-    const tr = table
-      .map((r) => {
-        const [key, n, ok, reach, clean] = r;
-        const rate = ((ok / n) * 100).toFixed(2);
-        return (
-          '<tr class="' +
-          (pass(r) ? "" : "below") +
-          '"><th scope="row">' +
-          key +
-          "</th><td>" +
-          ok +
-          "/" +
-          n +
-          "</td><td>" +
-          reach +
-          "</td><td>" +
-          (clean ?? "—") +
-          "</td><td>" +
-          rate +
-          "%</td></tr>"
-        );
-      })
-      .join("");
-    html.push(
-      '<div class="scroll"><table><thead><tr>' +
-        say("任务组,成功/总数,到达,低接触,成功率", "Suite,Pass/N,Reached,Clean,Rate")
-          .split(",")
-          .map((h) => "<th>" + h + "</th>")
-          .join("") +
-        "</tr></thead><tbody>" +
-        tr +
-        "</tbody></table></div>",
-    );
-  }
-  $("#tables").innerHTML = html.join("");
-}
-$("#onlyMiss").onchange = results;
 function localize() {
   document.documentElement.lang = say("zh-CN", "en");
   staticText.forEach(([el, a, b]) => {
@@ -464,14 +373,12 @@ function localize() {
   });
   $("#language").textContent = say("EN", "中");
   $("#menu").ariaLabel = say("导航菜单", "Navigation menu");
-  $(".down").ariaLabel = say("下载短片", "Download film");
   $("#language").ariaLabel = say("English", "中文");
   $("#dismiss").ariaLabel = say("关闭视频", "Close video");
   heroState();
   selectLong(current);
   gallery();
   selectModule(active, false);
-  results();
 }
 const menu = $("#menu");
 function toggleMenu(show) {

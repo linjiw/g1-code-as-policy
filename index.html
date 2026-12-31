@@ -7,12 +7,12 @@
     <title>Code as Policy — G1 Navigation</title>
     <meta
       name="description"
-      content="Explore 12 full MuJoCo runs, 28 navigation suites and six teaching examples for a code-only G1 policy."
+      content="Watch a G1 humanoid navigate simulated rooms, turn corners and clear obstacles using handwritten code. Run the open-source controller on Linux."
     />
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="data.js"></script>
-    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="style.css?rev=2" />
+    <script defer src="data.js?rev=2"></script>
+    <script defer src="app.js?rev=2"></script>
   </head>
   <body>
     <svg width="0" height="0" class="symbols" aria-hidden="true">
@@ -39,16 +39,12 @@
       <nav class="wrap">
         <a href="#top" class="brand"><img src="mark.svg" alt="" />G1 Navigation</a>
         <div class="links" id="sections">
-          <a href="#watch" data-en="Full runs">连续导航</a>
-          <a href="#gallery" data-en="Gallery">演示库</a>
-          <a href="#policy" data-en="Policy">代码解析</a>
-          <a href="#scores" data-en="Results">基准成绩</a>
+          <a href="#watch" data-en="Demos">演示</a>
+          <a href="#policy" data-en="Code">代码</a>
+          <a href="#scores" data-en="Results">结果</a>
         </div>
         <div class="tools">
           <button id="language" aria-label="English">EN</button>
-          <a href="media/code-as-policy.mp4" class="link down" download
-            ><svg><use href="#down" /></svg><span data-en="Download film">下载短片</span></a
-          >
           <a class="link repo" href="https://github.com/linjiw/g1-code-as-policy">GitHub ↗</a>
           <button id="menu" aria-controls="sections" aria-expanded="false">
             <svg viewBox="0 0 24 24"><path d="M2 8H22M2 16H22" /></svg>
@@ -56,51 +52,36 @@
         </div>
       </nav>
       <div class="intro wrap">
-        <div class="eyebrow"><i></i> HEURISTIC LEARNING &nbsp; / &nbsp; MUJOCO</div>
         <h1>Code as<br />Policy<span>.</span></h1>
-        <p
-          data-en="From depth and LiDAR to 29 joints. Handwritten control rules guide a G1 through each room without a neural network."
-        >
-          从深度图和激光雷达到 29 个关节，用纯代码驱动 G1 自主导航，全程零神经网络。
+        <p data-en="Handwritten code guides G1 through simulated rooms without a neural network.">
+          纯代码驱动 G1 自主导航，无需神经网络。
         </p>
         <div class="actions">
           <button id="trailer" class="primary">
-            <svg><use href="#play" /></svg><span data-en="Play film">播放宣传片</span><small>01:00</small>
+            <svg><use href="#play" /></svg><span data-en="Watch film">播放短片</span><small>01:00</small>
           </button>
-          <a class="link" href="#watch"
-            ><span data-en="Explore runs">看完整路线</span><svg class="south"><use href="#arrow" /></svg
+          <a class="link" href="#start"
+            ><span data-en="Run locally">本地运行</span><svg class="south"><use href="#arrow" /></svg
           ></a>
         </div>
       </div>
       <div class="footage">
-        <div><b>G1</b> &nbsp;/&nbsp; <span data-en="Simulation">仿真回放</span> &nbsp;·&nbsp; 1×</div>
+        <span data-en="Simulation">仿真画面</span>
         <button id="toggle">
           <svg><use href="#pause" /></svg>
         </button>
       </div>
     </header>
     <main>
-      <section class="metrics wrap" aria-label="V12">
-        <div><b>1,851</b><span data-en="V12 navigation layer · lines">V12 导航层代码行数</span></div>
-        <div><b>6,714</b><span data-en="V12 controller · lines">V12 完整控制链代码行数</span></div>
-        <div>
-          <b>1.87 <small>m/s</small></b
-          ><span data-en="Peak over one second">最高一秒水平速度</span>
-        </div>
-        <div>
-          <b>24 <small>/ 28</small></b
-          ><span data-en="Suites at 99% success or above">成功率达到 99% 的任务组</span>
-        </div>
-      </section>
-
       <section id="watch" class="wrap block">
-        <div class="eyebrow"><em>01</em> LONG RUNS</div>
-        <h2 data-en="The entire route, uncut.">从起点到终点，一镜到底。</h2>
+        <div class="sectionhead">
+          <h2 data-en="Full runs">完整路线</h2>
+          <p data-en="Selected successful runs at original speed.">精选成功案例，原速播放。</p>
+        </div>
         <div class="feature">
           <div class="screen">
             <video
               id="longFilm"
-              controls
               playsinline
               preload="none"
               poster="media/tour.webp"
@@ -111,45 +92,38 @@
             </button>
           </div>
           <aside>
-            <div class="eyebrow" id="vidInfo"></div>
+            <div id="vidInfo"></div>
             <h3 id="vidTitle"></h3>
             <p id="vidStory"></p>
             <div class="chapters" id="chapters"></div>
             <div class="rowlinks">
               <a class="link" id="vidDownload" download
-                ><svg><use href="#down" /></svg><span data-en="Save run">下载原速演示</span></a
+                ><svg><use href="#down" /></svg><span data-en="Download">下载视频</span></a
               ><button id="vidCode" class="link">
-                <span data-en="See example">对应示例</span><svg><use href="#arrow" /></svg>
+                <span data-en="View code">查看代码</span><svg><use href="#arrow" /></svg>
               </button>
             </div>
           </aside>
         </div>
         <div class="switch" id="switch"></div>
-      </section>
-      <section id="gallery" class="wrap block">
-        <div class="eyebrow"><em>02</em> MOTION LIBRARY</div>
-        <div class="sectionhead">
-          <h2 data-en="Twelve runs. One policy.">一套策略，十二段实录。</h2>
-          <div id="filters" class="pills"></div>
+        <div id="gallery" class="sectionhead">
+          <h3 data-en="More runs">更多演示</h3>
+          <div class="galleryNav">
+            <button id="prevClips" aria-controls="cards">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <button id="nextClips" aria-controls="cards">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
         </div>
         <div class="cards" id="cards"></div>
-        <p
-          class="caption"
-          data-en="Selected successful runs at simulation speed. The orange line follows the recorded path. Cutaway walls, colors and a visor are used for visibility. The poses and scores are unchanged."
-        >
-          精选成功案例，均以仿真原速播放。橙线标记实际行进路线，画面采用剖视墙体、统一配色和面罩，机器人姿态与评分保持原样。
-        </p>
       </section>
       <section id="policy">
         <div class="wrap block">
-          <div class="eyebrow"><em>03</em> INSIDE THE POLICY</div>
-          <h2 data-en="From a rule to a movement.">从一条规则到一个动作。</h2>
-          <p
-            class="lede"
-            data-en="In the filmed V12 build, the navigation layer has 1,851 lines. Shared control adds 2,353 and the motion library adds 2,510. Together they drive the robot with 6,714 lines of Python and C++."
-          >
-            影片使用的 V12 导航层为 1,851 行，共享控制模块 2,353 行，手写运动库 2,510 行。整条控制链共 6,714
-            行 Python 和 C++。
+          <h2 data-en="Code in motion">动作与代码</h2>
+          <p class="lede" data-en="Of the 6,714 lines that control G1 in the film, 1,851 handle navigation.">
+            片中控制程序共 6,714 行，其中 1,851 行负责导航。
           </p>
           <div class="moduleNav" id="moduleNav"></div>
           <div class="lab">
@@ -158,144 +132,64 @@
               <button id="snippetPlay">
                 <svg><use href="#play" /></svg>
               </button>
-              <div id="moduleInfo"></div>
             </div>
             <div class="source">
               <div class="codehead">
-                <span data-en="Teaching example · Python">教学示例 · Python</span
+                <span data-en="Python · Simplified example">Python · 简化示例</span
                 ><button id="copy" data-en="Copy">复制</button>
               </div>
               <pre tabindex="0"><code id="code"></code></pre>
               <p id="explain"></p>
-              <a class="link sourceFile" id="sourceFile" data-en="Read the controller source ↗"
-                >阅读对应控制器源码 ↗</a
-              >
+              <a class="link sourceFile" id="sourceFile" data-en="View source ↗">查看完整源码 ↗</a>
             </div>
-          </div>
-          <div class="details">
-            <p
-              data-en="Each count covers one full V12 module, excluding comments, blank lines and docstrings. The six runnable examples use synthetic inputs to explain the ideas. The evaluated controller also calls other modules."
-            >
-              行数按 V12
-              完整功能模块统计，去掉空行、注释和文档字符串。六段可运行的教学示例使用合成输入解释原理。实际评测还会调用其他模块。
-            </p>
-            <a class="link" href="examples.py" download
-              ><svg><use href="#down" /></svg><span data-en="Download examples.py">下载 examples.py</span></a
-            >
           </div>
           <div id="start">
             <div>
-              <div class="eyebrow"><i></i> APACHE 2.0 &nbsp;/&nbsp; PYTHON + C++</div>
-              <h3 data-en="Run the policy.">在本机运行完整策略。</h3>
-              <p
-                data-en="Run a fresh MuJoCo simulation on Linux. The launcher installs the controller and verifies the public G1 model. Six procedural scenes are included. The 28 original suites use separate evaluators and scene data."
-              >
-                在 Linux 上启动全新的 MuJoCo 仿真。脚本安装控制器并校验公开的 G1
-                模型。开源版附带六类随机场景，原 28 组评测另需相应的评测器和场景数据。
-              </p>
+              <h3 data-en="Run locally">本地运行</h3>
+              <p data-en="Try six simulated scenes on a Linux desktop.">在 Linux 桌面上体验六种仿真场景。</p>
               <a
                 class="link"
-                href="https://github.com/linjiw/g1-code-as-policy/blob/main/REPRODUCING.md"
-                data-en="Reproduce the results ↗"
-                >查看复现说明 ↗</a
+                href="https://github.com/linjiw/g1-code-as-policy#run-it"
+                data-en="Setup guide ↗"
+                >安装说明 ↗</a
               >
             </div>
             <div class="console">
               <div class="codehead">
-                <a href="https://github.com/linjiw/g1-code-as-policy">GitHub / g1-code-as-policy ↗</a
-                ><button id="copyRun" data-en="Copy">复制</button>
+                <span data-en="Terminal">终端</span><button id="copyRun" data-en="Copy">复制</button>
               </div>
               <pre
                 tabindex="0"
-              ><code id="launch">git clone --depth 1 --single-branch https://github.com/linjiw/g1-code-as-policy.git
+              ><code id="launch">git clone --depth 1 https://github.com/linjiw/g1-code-as-policy.git
 cd g1-code-as-policy
-./demo.sh</code></pre>
+./demo.sh --view</code></pre>
             </div>
           </div>
         </div>
       </section>
       <section id="scores" class="wrap block">
-        <div class="eyebrow"><em>04</em> BENCHMARKS &nbsp;/&nbsp; V12</div>
-        <h2 data-en="Every suite, every outcome.">每一组成绩，都单独看。</h2>
-        <p
-          class="lede"
-          data-en="Each suite kept its own original judge. In the main evaluation 24 of 28 suites met the 99% success target. The other four are marked in orange."
-        >
-          保留每组原生判定标准。主测中有 24 组成功率达到 99%，其余 4 组用橙色标记。
-        </p>
-        <div class="benchbar">
-          <div class="pills" id="splits"></div>
-          <label class="miss"
-            ><input type="checkbox" id="onlyMiss" /><span data-en="Below 99% only">只看未达标组</span></label
-          >
-          <a class="link" href="results.csv" download
-            ><svg><use href="#down" /></svg>CSV</a
+        <div>
+          <h2 data-en="Simulation results">仿真结果</h2>
+          <a
+            class="link"
+            href="https://github.com/linjiw/g1-code-as-policy/blob/main/REPRODUCING.md#original-benchmark-comparison"
+            data-en="Full results ↗"
+            >评测详情 ↗</a
           >
         </div>
-        <div id="total" aria-live="polite"></div>
-        <div class="tables" id="tables"></div>
-        <p
-          class="caption"
-          data-en="Clean uses the native contact metric. Arena and the room tests use point force. Gemini uses total force. WBP has no separate clean flag. The matched suite required arrival and a maximum point force of 15 N or less."
-        >
-          低接触指标依照各组原生定义。Arena 与房间任务使用单点力，Gemini 使用总接触力，WBP
-          没有单独的低接触标志。Matched 要求到达且最大单点接触力不超过 15 N。
-        </p>
-        <details>
-          <summary data-en="What changed in the speed tests?">更快的步态表现如何？</summary>
-          <p
-            data-en="On five independent repetitions of 43 routes, V12 passed 43/43 every time. The previous V5 controller passed 201/215 on the same inputs. On their 201 mutual finishes, mean duration fell from 5.824 to 5.660 seconds. V12 was faster on 80, tied on 109 and slower on 12."
-          >
-            独立高速复测 5 轮，每轮 43 条，V12 每轮均为 43/43。V5 在相同输入上完成 201/215。共同成功的 201
-            条中，平均耗时从 5.824 秒降至 5.660 秒。80 条更快，109 条持平，12 条更慢。
-          </p>
-          <p
-            data-en="The 4.48 s turns improved from 8/15 to 15/15, while turn peak speed dipped from 1.63 to 1.60 m/s. These runs went around the barrier. All 77 main rubble trials and 37 independent rubble retests succeeded."
-          >
-            限时 4.48 秒的急弯从 8/15 提升到 15/15，急弯一秒峰值从 1.63 降至 1.60
-            m/s。高速路线按规则绕障。主测 77 条和独立复核 37 条碎石路均通过。
-          </p>
-        </details>
-        <details>
-          <summary data-en="How far do these results generalize?">这些结果能说明多少泛化能力？</summary>
-          <p
-            data-en="The main run, speed retest and three-suite retest used 2,965 new seeds and starts and 3,341 new targets. Some map templates and intermediate goals recur. The original test split finished 1,453/1,458. All three room groups passed 188/188 each. Small samples do not establish a 99% population success rate."
-          >
-            主测、高速复测和三组独立复核使用 2,965 个新种子和新起点、3,341
-            个新目标位置。部分地图模板和中间途经点重复。原始 test 划分通过 1,453/1,458，三个房间组各通过
-            188/188。有限样本无法保证总体成功率达到 99%。
-          </p>
-          <p
-            data-en="The policy uses known scene geometry, odometry, depth and LiDAR, with no neural inference, gradient descent or human demonstrations. Requested speeds ranged from 0.55 to 1.55 m/s. Actual speed adapts to terrain and deadlines. These are simulations. Hardware and real-time operation remain untested."
-          >
-            策略使用已知场景几何、里程计、深度图与激光雷达，不使用神经网络推理、梯度下降或人类示范。请求速度为
-            0.55 至 1.55 m/s，实际步速依路况和时限变化。结果来自仿真，尚未验证真机和实时性能。
-          </p>
-        </details>
-        <details>
-          <summary data-en="Where did the controller fail?">它在哪些地方失手？</summary>
-          <p
-            data-en="Two WBP trials failed during a wall-side start and a landing. Two complex Gemini runs timed out, and one Arena run ended in contact near the goal. A 2.4 m wall separated the start and goal of the HTA control, limiting ground navigation there to 73/74. All these trials remain in the scores."
-          >
-            WBP 两次失败发生在靠墙起步和跨槛落地，Gemini 两条复杂路线超时，Arena 一次在终点附近碰撞。HTA
-            还有一道高 2.4 米、两侧封死的隔墙，按地面步行最多完成 73/74。以上记录全部保留。
-          </p>
-          <p
-            data-en="Matched reached all 275 goals. Point force exceeded 15 N once. Successes per draw were 55, 54, 55, 55 and 55. Separate retests of WBP foot, WBP ltrain-dzf1 and Gemini comprehensive scored 30/30, 59/60 and 110/111."
-          >
-            Matched 的 275 条任务全部到达，其中一次单点力超过 15 N。五轮成功数分别为
-            55、54、55、55、55。另三组独立复核中，WBP foot 为 30/30，WBP ltrain-dzf1 为 59/60，Gemini
-            comprehensive 为 110/111。
-          </p>
-        </details>
+        <div class="metric">
+          <strong>99.73%</strong>
+          <span data-en="2,542 of 2,549 trials passed">2,549 次测试中通过 2,542 次</span>
+        </div>
+        <div class="metric">
+          <strong>24 <small>/ 28</small></strong>
+          <span data-en="Groups with at least 99% success">成功率达到 99% 的测试组</span>
+        </div>
       </section>
     </main>
     <footer>
       <div class="wrap">
         <a href="#top" class="brand"><img src="mark.svg" alt="" />Code as Policy</a>
-        <a href="media/code-as-policy.mp4" class="link" download
-          ><svg><use href="#down" /></svg><span data-en="Download film">下载宣传片</span></a
-        >
         <a href="https://github.com/linjiw/g1-code-as-policy">GitHub ↗</a
         ><a href="Unitree.txt" data-en="Robot model credits">机器人模型署名</a
         ><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a>

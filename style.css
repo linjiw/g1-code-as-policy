@@ -43,8 +43,7 @@ button {
   cursor: pointer;
 }
 button:focus-visible,
-a:focus-visible,
-summary:focus-visible {
+a:focus-visible {
   outline: 3px solid #ff7449;
   outline-offset: 4px;
 }
@@ -119,14 +118,9 @@ nav,
 .primary,
 .actions,
 .footage,
-.eyebrow,
 .rowlinks,
 .sectionhead,
-.pills,
-.benchbar,
-.miss,
 .codehead,
-.details,
 footer > div,
 .dialoghead,
 .dialogfoot {
@@ -153,8 +147,7 @@ nav {
 .links,
 .tools,
 .link,
-.actions,
-.benchbar {
+.actions {
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -169,21 +162,16 @@ nav {
   font: 600 15px var(--mono);
   padding: 9px 2px;
 }
-.down {
-  border-left: 1px solid #11131744;
-  padding-left: 20px;
-}
 .link {
   display: inline-flex;
   gap: 9px;
-  min-height: 34px;
+  min-height: 36px;
 }
 .link:hover,
 .links a:hover,
 #language:hover,
 .switch button:hover,
-#copy:hover,
-summary:hover {
+#copy:hover {
   color: #e3370b;
 }
 .south {
@@ -199,16 +187,6 @@ summary:hover {
 .intro button {
   pointer-events: auto;
 }
-.eyebrow {
-  font: 600 clamp(12px, 1vw, 15px)/1.5 var(--mono);
-  letter-spacing: 0.05em;
-  gap: 14px;
-}
-.eyebrow i {
-  width: 10px;
-  height: 10px;
-  background: var(--red);
-}
 h1 {
   font-size: clamp(105px, 10.4vw, 188px);
   letter-spacing: -0.065em;
@@ -216,13 +194,13 @@ h1 {
   font-weight: 700;
   line-height: 0.855;
 }
-h1 span,
-em {
+h1 span {
   color: var(--red);
   font-style: normal;
 }
 .intro p {
-  max-width: min(410px, 42vw);
+  max-width: min(510px, 45vw);
+  text-wrap: balance;
   font-size: clamp(17px, 1.32vw, 22px);
   line-height: 1.7;
   letter-spacing: -0.015em;
@@ -289,50 +267,50 @@ html[lang="en"] .intro p {
 .footage button:hover {
   background: white;
 }
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 42px 0 45px;
-  border-bottom: 1px solid var(--rule);
+.block {
+  padding-block: clamp(68px, 6vw, 108px);
 }
-.metrics > div {
+#scores {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  align-items: center;
+}
+#scores h2 {
+  font-size: clamp(32px, 3vw, 54px);
+  margin: 0 0 10px;
+}
+.metric {
+  border-left: 1px solid var(--rule);
+  padding-left: 4vw;
   display: flex;
   flex-direction: column;
-  padding-left: clamp(18px, 4vw, 72px);
-  border-left: 1px solid var(--rule);
+  gap: 10px;
 }
-.metrics > div:first-child {
-  padding-left: 0;
-  border: none;
+.metric strong {
+  font-size: clamp(46px, 4.65vw, 78px);
+  line-height: 1;
+  letter-spacing: -0.06em;
 }
-.metrics b {
-  font-size: clamp(40px, 4vw, 70px);
-  letter-spacing: -0.065em;
-  line-height: 1.13;
-  font-weight: 600;
-}
-.metrics small {
-  font: 500 0.52em var(--sans);
-  letter-spacing: -0.05em;
-  color: #4f555c;
-}
-.metrics span {
-  font-size: 15px;
+.metric small {
+  font-size: 0.65em;
   color: var(--muted);
-  margin-top: 8px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
 }
-.block {
-  padding-block: clamp(76px, 7.2vw, 125px);
+.metric span,
+.sectionhead p {
+  color: var(--muted);
+  font-size: 15px;
 }
-.eyebrow em {
-  font-weight: bold;
-  font-size: 1.08em;
+#vidInfo {
+  font: 14px var(--mono);
+  color: var(--muted);
 }
 h2 {
   font-size: clamp(39px, 4.25vw, 76px);
   line-height: 1.15;
-  letter-spacing: -0.06em;
-  margin: 18px 0 40px;
+  letter-spacing: -0.05em;
+  margin: 0 0 32px;
 }
 h3 {
   font-size: clamp(26px, 2.5vw, 42px);
@@ -378,10 +356,7 @@ aside {
   align-self: center;
 }
 aside p,
-.caption,
-.lede,
-.details p,
-details p {
+.lede {
   color: var(--muted);
   line-height: 1.75;
 }
@@ -437,50 +412,65 @@ details p {
   aspect-ratio: 16/9;
   object-fit: cover;
 }
-.switch small,
-.cards small {
+.switch small {
   display: block;
   font: 13px/1.5 var(--mono);
   color: var(--muted);
   margin-top: 6px;
   letter-spacing: 0;
 }
-#gallery {
-  border-top: 1px solid var(--rule);
-}
 .sectionhead {
   justify-content: space-between;
   gap: 20px;
-  margin: 18px 0 38px;
+  margin-bottom: 32px;
 }
-.sectionhead h2 {
+.sectionhead h2,
+.sectionhead h3 {
   margin: 0;
 }
-.pills {
-  gap: 5px;
-  flex-wrap: wrap;
+#gallery {
+  margin: clamp(42px, 4.7vw, 75px) 0 23px;
 }
-.pills button {
-  color: #46494e;
-  padding: 9px 18px;
-  border-radius: 50px;
-  line-height: 1.4;
-  font-size: 14px;
-  font-weight: 500;
+.galleryNav {
+  display: flex;
+  gap: 10px;
 }
-.pills button:hover {
-  background: #e4e7e9;
+.galleryNav button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #b7babf;
 }
-.pills button[aria-pressed="true"] {
+.galleryNav button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.galleryNav button:enabled:hover {
   background: var(--ink);
   color: white;
 }
+#prevClips svg {
+  transform: rotate(180deg);
+}
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 35px 22px;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 40px) / 3);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.cards::-webkit-scrollbar {
+  display: none;
+}
+.cards button:focus-visible {
+  outline-offset: -3px;
 }
 .cards button {
+  scroll-snap-align: start;
   text-align: left;
   overflow: hidden;
 }
@@ -521,11 +511,6 @@ details p {
   line-height: 1.35;
   letter-spacing: -0.03em;
 }
-.caption {
-  margin-top: 28px;
-  font-size: 14px;
-  max-width: 90ch;
-}
 #policy,
 footer {
   background: #121419;
@@ -542,7 +527,7 @@ footer {
 .moduleNav {
   display: flex;
   gap: 32px;
-  margin: 42px 0 26px;
+  margin: 34px 0 24px;
   border-bottom: 1px solid #383b40;
   overflow-x: auto;
 }
@@ -580,15 +565,6 @@ footer {
   height: 44px;
   font-size: 17px;
 }
-#moduleInfo {
-  position: absolute;
-  left: 18px;
-  bottom: 19px;
-  background: var(--ink);
-  color: white;
-  font: 14px/1.2 var(--mono);
-  padding: 12px;
-}
 .source {
   padding: 1.9vw 2.5vw;
   min-width: 0;
@@ -612,10 +588,7 @@ pre {
   flex: 1;
 }
 code {
-  font: clamp(12px, 1vw, 16px)/1.6 var(--mono);
-}
-.comment {
-  color: #acadbb;
+  font: clamp(12px, 1vw, 16px) / 1.6 var(--mono);
 }
 .keyword {
   color: #ff8666;
@@ -626,106 +599,6 @@ code {
 .source p {
   font-size: 14px;
   line-height: 1.7;
-}
-.details {
-  justify-content: space-between;
-  gap: 30px;
-  margin-top: 24px;
-}
-.details p {
-  max-width: 82ch;
-  font-size: 14px;
-}
-.benchbar {
-  margin: 36px 0 16px;
-  gap: 25px;
-  border-block: 1px solid var(--rule);
-  padding: 15px 0;
-}
-.miss {
-  margin-left: auto;
-  gap: 10px;
-  cursor: pointer;
-}
-.miss input {
-  appearance: auto;
-  accent-color: #d63b12;
-  width: 16px;
-  height: 16px;
-  margin: 0;
-}
-#total {
-  margin: 24px 0;
-  color: var(--muted);
-  font: 14px var(--mono);
-}
-.tables {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3.2vw;
-}
-.scroll {
-  overflow-x: auto;
-}
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: clamp(12px, 1.02vw, 16px);
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-th,
-td {
-  padding: 13px 4px;
-  text-align: right;
-  border-bottom: 1px solid var(--rule);
-}
-th:first-child {
-  text-align: left;
-  font-weight: 500;
-}
-thead th {
-  font: 500 13px var(--sans);
-  color: var(--muted);
-}
-tbody tr:hover {
-  background: #eee;
-}
-td:last-child {
-  font-weight: bold;
-}
-.below {
-  color: #b02d0a;
-  background: #ffede6;
-}
-details {
-  border-top: 1px solid var(--rule);
-}
-details:first-of-type {
-  margin-top: 40px;
-}
-summary {
-  cursor: pointer;
-  list-style: none;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  padding: 23px 0;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary:after {
-  content: "+";
-  float: right;
-}
-details[open] summary:after {
-  content: "−";
-}
-details p {
-  max-width: 90ch;
-  padding-bottom: 19px;
 }
 footer > div {
   padding: 57px 0;
@@ -809,28 +682,11 @@ dialog::backdrop {
   .switch button {
     gap: 12px;
   }
-  .tables {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .scroll + .scroll thead {
-    display: none;
-  }
-  table {
+  .metric span {
     font-size: 14px;
-    table-layout: fixed;
-  }
-  th:first-child {
-    width: 40%;
-  }
-  .metrics span {
-    font-size: 13px;
   }
   .moduleNav {
     gap: 24px;
-  }
-  .metrics > div {
-    padding-left: 3vw;
   }
   .lede {
     max-width: 670px;
@@ -856,14 +712,8 @@ dialog::backdrop {
   .brand img {
     width: 34px;
   }
-  .down span {
-    display: none;
-  }
   .tools {
     gap: 12px;
-  }
-  .down {
-    padding-left: 11px;
   }
   header {
     height: 560px;
@@ -911,12 +761,25 @@ dialog::backdrop {
     display: none;
   }
   .cards {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px 16px;
+    grid-auto-columns: calc((100% - 16px) / 2);
+    gap: 16px;
   }
-  .sectionhead {
-    align-items: flex-start;
-    flex-direction: column;
+  #scores {
+    grid-template-columns: 1fr 1fr;
+  }
+  #scores > div:first-child {
+    grid-column: 1/-1;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #scores h2 {
+    margin: 0;
+  }
+  #scores .metric {
+    border: none;
+    padding: 0;
   }
   .lab {
     grid-template-columns: 1fr;
@@ -926,14 +789,6 @@ dialog::backdrop {
   }
   code {
     font-size: 14px;
-  }
-  .details {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .pills button {
-    padding: 8px 14px;
   }
   footer > div {
     gap: 17px;
@@ -985,21 +840,11 @@ dialog::backdrop {
   .brand img {
     width: 32px;
   }
-  .tools {
-    gap: 14px;
-  }
   #language {
     font-size: 14px;
   }
-  .down {
-    font-size: 16px;
-  }
-  .down span {
-    display: inline;
-    font-size: 12px;
-  }
   header {
-    height: calc(389px + 73vw);
+    height: calc(330px + 77vw);
     max-height: 880px;
     background: #e6eaf0;
   }
@@ -1013,26 +858,21 @@ dialog::backdrop {
     height: 80vw;
   }
   .intro {
-    top: 32px;
+    top: 35px;
     transform: none;
-  }
-  .eyebrow {
-    font-size: 11px;
-    gap: 10px;
-  }
-  .eyebrow i {
-    width: 8px;
-    height: 8px;
   }
   h1 {
     font-size: clamp(65px, 17.8vw, 100px);
     line-height: 0.88;
     margin: 0.26em 0 0.23em -0.04em;
   }
+  html[lang="en"] header {
+    height: calc(358px + 77vw);
+  }
   .intro p,
   html[lang="en"] .intro p {
     font-size: 15px;
-    max-width: 96%;
+    max-width: 99%;
     line-height: 1.6;
   }
   .actions {
@@ -1063,41 +903,39 @@ dialog::backdrop {
     width: 32px;
     height: 32px;
   }
-  .metrics {
-    padding: 26px 0;
-    grid-template-columns: 1fr 1fr;
-    row-gap: 28px;
+  #scores {
+    gap: 27px 14px;
   }
-  .metrics > div {
-    padding-left: 5vw;
+  #scores h2 {
+    font-size: clamp(22px, 6vw, 34px);
   }
-  .metrics > div:nth-child(odd) {
-    border: none;
-    padding: 0;
+  #scores .link {
+    font-size: 13px;
   }
-  .metrics b {
+  .metric strong {
     font-size: 9vw;
   }
-  .metrics span {
-    font-size: 12px;
-    margin-top: 4px;
+  .metric span {
+    font-size: clamp(12px, 3.18vw, 14px);
+    max-width: 18em;
+    text-wrap: balance;
   }
   .block {
     padding-block: 57px;
   }
   h2 {
     font-size: clamp(28px, 7.2vw, 40px);
-    margin: 13px 0 24px;
+    margin: 0 0 18px;
   }
   h3 {
     font-size: 24px;
   }
   aside p,
-  .lede,
-  details p {
+  .lede {
     font-size: 15px;
   }
   .lede {
+    text-wrap: balance;
     margin-top: -4px;
   }
   .feature {
@@ -1122,28 +960,38 @@ dialog::backdrop {
     overflow-wrap: anywhere;
   }
   .sectionhead {
-    gap: 18px;
-    margin: 14px 0 22px;
+    gap: 10px;
+    margin: 0 0 21px;
   }
-  .pills button {
+  #scores > div:first-child {
+    margin: 0;
+  }
+  .sectionhead p {
     font-size: 13px;
-    padding: 8px 13px;
+  }
+  #watch > .sectionhead:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
   }
   .cards {
-    gap: 22px 12px;
+    grid-auto-columns: min(79%, 360px);
+    gap: 15px;
+  }
+  #gallery {
+    margin: 42px 0 18px;
+  }
+  .galleryNav button {
+    width: 38px;
+    height: 38px;
   }
   .cards strong {
     font-size: 16px;
     margin-top: 9px;
   }
-  .cards small {
-    font-size: 11px;
-    overflow-wrap: anywhere;
-    margin-top: 2px;
-  }
   .still i {
-    width: 26px;
-    height: 26px;
+    width: 34px;
+    height: 34px;
     font-size: 11px;
     left: 8px;
     bottom: 8px;
@@ -1154,17 +1002,15 @@ dialog::backdrop {
     right: 8px;
     padding: 3px 5px;
   }
-  .caption,
-  .details p {
-    font-size: 13px;
-  }
+
   .moduleNav {
     margin-top: 26px;
-    gap: 20px;
+    justify-content: space-between;
+    gap: 5px;
     margin-bottom: 15px;
   }
   .moduleNav button {
-    font-size: 14px;
+    font-size: clamp(13px, 3.8vw, 15px);
     padding-bottom: 10px;
   }
   .preview button {
@@ -1173,16 +1019,11 @@ dialog::backdrop {
     width: 35px;
     height: 35px;
   }
-  #moduleInfo {
-    font-size: 11px;
-    left: 10px;
-    bottom: 10px;
-  }
   .source {
-    padding: 17px;
+    padding: 15px;
   }
   code {
-    font-size: 12px;
+    font-size: clamp(11px, 3.2vw, 14px);
   }
   .codehead {
     font-size: 12px;
@@ -1192,51 +1033,6 @@ dialog::backdrop {
   }
   #copy {
     font-size: 12px;
-  }
-  .benchbar {
-    margin-top: 28px;
-    gap: 13px;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-  .benchbar .pills button {
-    padding: 7px 10px;
-  }
-  .miss {
-    font-size: 12px;
-    gap: 6px;
-    margin-left: 0;
-  }
-  .benchbar .link {
-    font-size: 13px;
-  }
-  .tables {
-    display: block;
-  }
-  table {
-    table-layout: auto;
-    font-size: 12px;
-    white-space: normal;
-  }
-  th,
-  td {
-    padding: 11px 3px;
-  }
-  thead th {
-    font-size: 11px;
-  }
-  th:first-child {
-    width: 36%;
-    overflow-wrap: anywhere;
-  }
-  td {
-    white-space: nowrap;
-  }
-  .scroll + .scroll thead {
-    display: table-header-group;
-  }
-  summary {
-    font-size: 16px;
   }
   footer > div {
     padding: 33px 0;
@@ -1267,9 +1063,6 @@ dialog::backdrop {
   .intro {
     top: 27px;
   }
-  .down span {
-    display: none;
-  }
   .primary {
     padding: 0 13px;
   }
@@ -1278,12 +1071,6 @@ dialog::backdrop {
   }
   .actions .link {
     font-size: 13px;
-  }
-  .cards small {
-    font-size: 10px;
-  }
-  .footage div {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1305,8 +1092,8 @@ dialog::backdrop {
 }
 #start {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 5vw;
+  grid-template-columns: 0.9fr 1.25fr;
+  gap: 4vw;
   margin-top: 60px;
   padding-top: 50px;
   border-top: 1px solid #ffffff44;
@@ -1336,14 +1123,10 @@ dialog::backdrop {
 #start code {
   font-size: 14px;
 }
-#copyRun:hover,
-#start .codehead a:hover {
+#copyRun:hover {
   color: #ff835b;
 }
 @media (max-width: 1020px) {
-  nav .tools .down {
-    display: none;
-  }
   nav .tools {
     gap: 14px;
   }
