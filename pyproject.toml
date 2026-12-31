@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "g1-code-as-policy"
+version = "0.1.0"
+description = "Code-only whole-body navigation for a simulated Unitree G1"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.13"
+readme = "README.md"
+dependencies = ["mujoco==3.13.0", "numpy==2.4.6", "scipy==1.15.3"]
+
+[project.scripts]
+g1nav = "g1nav.cli:main"
+
+[project.urls]
+Repository = "https://github.com/linjiw/g1-code-as-policy"
+
+[tool.setuptools.packages.find]
+include = ["g1nav*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.txt", "*.cc"]
+
+[tool.ruff]
+line-length = 110

@@ -1,0 +1,10 @@
+{
+  "start": {"xy": [0, 0], "yaw": 0.0},
+  "boxes": [
+    {"center_xy": [2.5, -1.45], "half_xy": [0.12, 1], "z_top": 2.0},
+    {"center_xy": [2.5, 1.45], "half_xy": [0.12, 1], "z_top": 2.0}
+  ],
+  "goals": [[5, 0.5]],
+  "deadline_s": 30,
+  "stop_at_goals": true
+}

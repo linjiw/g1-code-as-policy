@@ -1,0 +1,16 @@
+G1 Code as Policy
+Copyright 2026 linjiw
+
+The code in this repository is distributed under the Apache License, Version 2.0.
+Third-party material retains its respective terms.
+
+The exponential approximation in g1nav/route.py is a vectorized adaptation of
+fdlibm e_exp.c. The source includes the following permission notice.
+
+Copyright (C) 2004 by Sun Microsystems, Inc. All rights reserved.
+Permission to use, copy, modify, and distribute this
+software is freely granted, provided that this notice
+is preserved.
+
+The simulation loads a separately downloaded G1 robot description from Unitree
+Robotics. See ROBOT.md and THIRD_PARTY/Unitree.txt for the upstream notice.
