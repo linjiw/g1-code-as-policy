@@ -31,10 +31,28 @@ The short turn exposed two failures on development seeds 42–44 when starting f
 
 ## Original benchmark comparison
 
-[The V12 table](https://linjiw.github.io/g1-code-as-policy/results.csv) covers 2,549 main trials in 28 suites. The complete historical result was 2,542 successes. Twenty-four suites reached at least 99%. The four below target were Arena ltrain-dz1, Gemini comprehensive, Gemini HTA and WBP ltrain-dzf1. The three room groups each completed 188/188. The original test split completed 1,453/1,458. Each CSV main row includes its dev and test rows.
+[The V12 table](https://linjiw.github.io/g1-code-as-policy/results.csv) covers 2,549 main trials in 28 suites. The robot reached its destination in 2,543 trials (99.76%) and passed 2,542 trials (99.73%) under the original suite rules. The original test split accounted for 1,453 successes in 1,458 trials. Each CSV `all` row already includes its `dev` and `test` rows.
+
+Twenty-four suites reached at least 99% success. The `rooms`, `novel` and `tour` suites each passed 188/188. These four fell below 99%.
+
+| Suite | Passed | Success rate |
+| --- | ---: | ---: |
+| `arena/ltrain-dz1` | 59/60 | 98.33% |
+| `gemini/comprehensive` | 109/111 | 98.20% |
+| `gemini/hta` | 73/74 | 98.65% |
+| `wbp/ltrain-dzf1` | 58/60 | 96.67% |
+
+Use each suite's own contact metric when reading the CSV. Arena and the room tasks report point force, Gemini reports total force, and WBP has no separate clean flag. On `matched/55`, the robot arrived in 275/275 trials and passed the 15 N point-force limit in 274/275.
 
 For an integration check, we installed the standalone wheel into an isolated environment and supplied its policy factories to the original local evaluation harness. We retained the original physics, judges, time budgets, start states, seeds, goals and split assignments. The policy was denied imports from the evaluation workspace and access to its files. Inference and recorded motion lookup were disabled. The external harness still needs the original assets to score these suites.
 
-The initial check covered 63 main trials across all 28 suites, including all seven historical failures, plus 15 independent moving-start tight turns. All 2,172 compared fields matched the archive across the 78 trials. This includes the exact failures, with 56/63 and 15/15 successful runs respectively. Wall time, CPU time and planning time were excluded. This deliberately failure-enriched sample tests equivalence and is unsuitable for estimating success rates.
+We reran all 2,764 frozen trials. All 71 files in the installed policy package matched the files from a fresh install of [the public release](https://github.com/linjiw/g1-code-as-policy/commit/5cc12497d1f1b367d463c63b0d363558fb2cf3a4) by SHA-256.
+
+| Panel | V12 successes | Release successes | Trials with any changed field |
+| --- | ---: | ---: | ---: |
+| Main, 28 suites | 2,542/2,549 | 2,542/2,549 | 0 |
+| Separate speed stress tests | 215/215 | 215/215 | 0 |
+
+All 78,159 compared fields matched the archive, including the same seven failed trials. We excluded wall time, CPU time and planning time. The speed panel includes 15 moving-start tight turns with a 4.48 s deadline. This comparison checks whether packaging the controller changed its behavior on fixed inputs. For new randomized inputs, use the public experiments above.
 
 The line counts in the film refer to the historical V12 control sources. This release also packages a simulator, model downloader, example generator, CLI and viewer. It removes legacy runners and uses normal package imports. The new standing-start branch is separate from the original moving-start turn test.

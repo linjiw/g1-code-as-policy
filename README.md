@@ -53,6 +53,17 @@ outcome = run.run()
 print(outcome.status, outcome.goals_reached, outcome.peak_point_n)
 ```
 
+## Validation
+
+The six public scenes each passed 10/10 trials with arrival and clean point contact. A separate check of 100 randomized turns from rest passed 100/100 with a 4.48 s deadline. To repeat both checks after setup, run
+
+```bash
+./demo.sh --benchmark --seed 1788451625 --trials 10
+.venv/bin/python -I examples/turns.py
+```
+
+The film covers a different set of 28 original suites. Their judges and scene assets are outside this repository. See [reproduction notes](REPRODUCING.md#original-benchmark-comparison) for the full comparison, including the four suites below 99%.
+
 ## Where to read the policy
 
 | Path | Responsibility |
