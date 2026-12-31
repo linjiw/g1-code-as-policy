@@ -1,6 +1,6 @@
 # G1 Code as Policy
 
-**[Project website ↗](https://linjiwang.com/g1-code-as-policy/)** · [12 full runs](https://linjiwang.com/g1-code-as-policy/#watch) · [Simulation results](REPRODUCING.md)
+**[Project website ↗](https://linjiwang.com/g1-code-as-policy/)** · [12 full runs](https://linjiwang.com/g1-code-as-policy/#watch) · [Results](REPRODUCING.md)
 
 [![G1 crosses rubble, runs around a barrier and ducks under a low beam in three simulations.](https://raw.githubusercontent.com/linjiw/g1-code-as-policy/d43b63c6d093a6ddf944402414fffe6d61637873/media/g1-navigation.gif)](https://linjiwang.com/g1-code-as-policy/)
 
@@ -18,6 +18,6 @@ cd g1-code-as-policy
 
 The first run installs dependencies and downloads the robot model. Watch G1 weave around obstacles toward the green circle.
 
-For a three-stop route, run `./demo.sh --scene tour --view`. Without a display, run `./demo.sh`.
+Try `./demo.sh --scene tour --view` for three stops or `./demo.sh` without a display.
 
-[More examples](examples/README.md) · [Navigation code](g1nav/navigation/policy.py) · [Robot model](ROBOT.md) · [Code license (Apache 2.0)](LICENSE)
+[Examples](examples/README.md) · [Code](g1nav/navigation/policy.py) · [G1 model](ROBOT.md) · [Apache 2.0](LICENSE)
