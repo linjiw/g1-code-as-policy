@@ -147,7 +147,25 @@ DRIVE = (
 )
 
 
-def options(start, yaw, goal, box, tight, pace):
+def options(start, yaw, goal, box, tight, pace, standing=False):
+    if standing:
+        # A stationary start needs more time to load the first stance foot.
+        # Try both a late apex and a broader, distributed heading change.
+        for path, pad, stride, profile, lead, scale in (
+            (arc, 0.20, 0.445, POWER, 19, 0.91),
+            (parabola, 0.21, 0.412, TURN, 15, 0.88),
+            (arc, 0.21, 0.422, POWER, 15, 0.93),
+            (parabola, 0.20, 0.420, POWER, 17, 0.79),
+        ):
+            line = path(start, yaw, goal, box, pad)
+            if line is None:
+                continue
+            g = sprint(line, yaw, stride, 13, profile, lead, boost=True, fast=True, short=tight)
+            ease_heading(g, yaw, scale)
+            yield g
+        yield sprint(arc(start, yaw, goal, box, 0.31), yaw)
+        return
+
     if not tight and np.linalg.norm(goal - start) > 6.32:
         # Leave room to complete the first transfer. Increase stride at
         # speed only if the heading-dependent step limit permits it.
@@ -213,7 +231,7 @@ def options(start, yaw, goal, box, tight, pace):
 
 def launch(start, yaw, goal, box, deadline, braking):
     """Use curvature to trade off yaw authority and straight-line acceleration."""
-    if braking and deadline <= 10.5:
+    if deadline <= 10.5:
         line = arc(start, yaw, goal, box, 0.2)
         length = arc_length(line)[-1]
         delta = line[23] - start
@@ -221,10 +239,11 @@ def launch(start, yaw, goal, box, deadline, braking):
         pace = length / max(1.0, deadline - 1.45 - 0.65 * max(0, turn - 0.33))
         if pace >= 1.41 or length > 6.4:
             tight = np.linalg.norm(goal - start) < 5.05
-            intent = (start, yaw, goal, box, tight, pace)
+            intent = (start, yaw, goal, box, tight, pace, not braking)
             g = next(options(*intent))
             g.bend = intent
-            g.release = 24
+            # Launch from rest as soon as the fixed ten-tick plan delay ends.
+            g.release = 24 if braking else 10
             return g
     return sprint(arc(start, yaw, goal, box, 0.31), yaw)
 
